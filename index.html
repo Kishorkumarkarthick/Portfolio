@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* Basic Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background:#1b1818;
+    color:#333;
+}
+
+/* Navigation */
+nav{
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color:#fff;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav h1{
+    font-size:24px;
+    margin-bottom:10px;
+    color:#00d4ff;
+}
+
+nav a{
+    color:#ff8b8b;
+    text-decoration:none;
+    margin:0 15px;
+    font-size:16px;
+    font-weight:500;
+    transition: all 0.3s ease;
+    padding:8px 15px;
+    border-radius:20px;
+}
+
+nav a:hover{
+    color:#00d4ff;
+    background:rgba(255,255,255,0.1);
+}
+
+/* Section Style */
+section{
+    padding:40px 20px;
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    margin-top:15px;
+    border-radius:6px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+/* Home */
+#home{
+    text-align:center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color:white;
+    padding:60px 20px;
+}
+
+#home img{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:4px solid white;
+    margin-bottom:20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+#home h1{
+    margin-bottom:10px;
+    font-size:32px;
+}
+
+#home p{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.resume-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 30px;
+    background:white;
+    color:#667eea;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.resume-btn:hover{
+    transform:translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* About */
+#about{
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    text-align: center;
+    padding:50px 20px;
+    box-shadow: white;
+}
+
+#about h2{
+    margin-bottom:20px;
+    font-size:28px;
+    color:#00d4ff;
+}
+
+#about p{
+    font-size:16px;
+    line-height:1.8;
+    max-width:700px;
+    margin:0 auto;
+}
+
+.about-cards{
+    display:flex;
+    justify-content:center;
+    gap:20px; 
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.about-card{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:10px;
+    min-width:200px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.about-card h3{
+    color:#00d4ff;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+/* Skills List */
+#skills h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#1e3c72;
+    font-size:28px;
+}
+
+.skills-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+}
+
+.skill-box{
+    background:linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding:15px 25px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:black;
+    font-weight:600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    min-width:140px;
+}
+
+.skill-box:hover{
+    transform:translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.skill-box i{
+    font-size:24px;
+}
+
+.skill-box:nth-child(2){
+    background:linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.skill-box:nth-child(3){
+    background:linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.skill-box:nth-child(4){
+    background:linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.skill-box:nth-child(5){
+    background:linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color:#333;
+}
+
+.skill-box:nth-child(6){
+    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.skill-box:nth-child(7){
+    background:linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.skill-box:nth-child(8){
+    background:linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.skill-box:nth-child(10){
+    background:linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+
+
+
+/* Projects
+#projects h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#1e3c72;
+    font-size:28px;
+}
+
+.project{
+    margin-bottom:25px;
+    padding:15px;
+    border-radius:10px;
+    background:#fafafa;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.project img{
+    width:120px;
+    height:80px;
+    border-radius:8px;
+    object-fit:cover;
+}
+
+.project-info h3{
+    color:#1e3c72;
+    margin-bottom:8px;
+}
+
+.project-info p{
+    color:#666;
+} */
+
+/* Projects Section */
+#projects {
+    padding: 50px 20px;
+}
+
+#projects h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Project Card Layout */
+.project {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap; /* Allows wrapping on small screens */
+}
+
+/* Image Styling */
+.project img {
+    width: 350px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Text Section */
+.project-info {
+    flex: 1;
+    min-width: 280px;
+}
+
+.project-info h3 {
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    line-height: 1.6;
+}
+
+/* Tablet View */
+@media (max-width: 992px) {
+    .project {
+        gap: 20px;
+    }
+
+    .project img {
+        width: 300px;
+    }
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .project {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .project img {
+        width: 100%;
+    }
+
+    .project-info {
+        width: 100%;
+    }
+}
+
+/* Certificates */
+#certificates h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#1e3c72;
+    font-size:28px;
+}
+
+.cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+}
+
+.cert-box{
+    background:linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    padding:20px;
+    border-radius:10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.cert-box:nth-child(2){
+    background:linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+}
+
+.cert-box:nth-child(3){
+    background:linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+}
+.cert-box:nth-child(4){
+    background:linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+}
+
+.cert-box:nth-child(5){
+    background:linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+}
+.cert-box h3{
+    color:#333;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.cert-box p{
+    color:#555;
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.cert-box .issuer{
+    font-weight:bold;
+    color:#1e3c72;
+    font-size:12px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color:white;
+}
+
+footer p{
+    margin:0;
+}
+
+@media (max-width: 768px) {
+    .project{
+        flex-direction:column;
+        text-align:center;
+    }
+    
+    .project img{
+        width:100%;
+        height:150px;
+    }
+    
+    .about-cards{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <h1>Portfolio</h1>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Certificates</a>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+    <img src="profile.jpg" alt="Profile Photo">
+    <h1>Hello, I'm Kishorkumar Karthick</h1>
+    <p>Aspiring Full Stack Developer</p>
+    <p>Pre-Final Year B.Tech Information Technology Student</p>
+    <a href="Kishorkumar_resume.pdf" class="resume-btn"><i class="fas fa-download"></i> Download Resume</a>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        I am a pre-final year B.Tech Information Technology student at K.S.Rangasamy College of Technology.I'm a passionate Software Developer with a foundation in Data Structures and Algorithms.
+        equipped with solid problem-solving and logical thinking skills.
+        Skilled in Frontend, Backend, and Database Management Systems, with hands-on experience building web applications using HTML, CSS, JavaScript, and modern frameworks.
+        Have an intermediate understanding of Machine Learning concepts and their practical implementation.
+        I am deeply passionate about learning new technologies and continuously improving my technical skills to achieve my goal of becoming a Full-Stack Developer.
+    </p>
+    
+    <div class="about-cards">
+        <div class="about-card">
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <p>B.Tech IT</p>
+            <p>Pre-Final Year</p>
+        </div>
+        <div class="about-card">
+            <h3><i class="fas fa-heart"></i> Interests</h3>
+            <p>Web Development</p>
+            <p>Programming</p>
+        </div>
+        <div class="about-card">
+            <h3><i class="fas fa-bullseye"></i> Goal</h3>
+            <p>Full-Stack</p>
+            <p>Developer</p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+        <div class="skill-box">
+            <i class="fab fa-html5"></i>
+            <span>HTML</span>
+        </div>
+        <div class="skill-box">
+            <i class="fab fa-css3-alt"></i>
+            <span>CSS</span>
+        </div>
+        <div class="skill-box">
+            <i class="fab fa-js"></i>
+            <span>JavaScript</span>
+        </div>
+        <div class="skill-box">
+            <i class="fab fa-java"></i>
+            <span>Java</span>
+        </div>
+        <div class="skill-box">
+            <i class="fas fa-code"></i>
+            <span>C</span>
+        </div>
+        <div class="skill-box">
+            <i class="fa-brands fa-python"></i>
+            <span>Python</span>
+        </div>
+        <div class="skill-box">
+            <i class="fas fa-database"></i>
+            <span>SQL</span>
+        </div>
+        <div class="skill-box">
+            <i class="fas fa-database"></i>
+            <span>MongoDB</span>
+        </div>
+        <div class="skill-box">
+            <i class="fa-brands fa-bootstrap".></i>
+            <span>Bootstrap</span>
+        </div>
+        <div class="skill-box">
+            <i class="fa-brands fa-git".></i>
+            <span>Git</span>
+        </div> 
+        
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="project">
+        <img src="Booking.png" alt="Ticket Booking">
+        <div class="project-info">
+            <h3>Online Ticket Booking System</h3>
+            <p>The Online Ticket Booking System is a console-based application developed in C language. It allows users to book tickets for events, movies, or travel in a simple and efficient way. 
+                The project demonstrates the use of fundamental programming concepts such as file handling, data structures, and modular programming.
+            </p>
+        </div>
+    </div>
+
+    <div class="project">
+        <img src="Student_management.png" alt="Student Management">
+        <div class="project-info">
+            <h3>Student Management System</h3>
+            <p>The Student Management System is a full-stack web application designed to streamline the process of managing student records, courses, and performance. 
+                It provides an efficient way for administrators to handle student data while offering students a user-friendly interface to access their academic information.</p>
+        </div>
+    </div>
+
+    <div class="project">
+        <img src="library_image.png" alt="Portfolio">
+        <div class="project-info">
+            <h3>Library Management System</h3>
+            <p>The Library Management System is a web-based application designed to simplify the process of managing books and members in a library. 
+                Built entirely with HTML, CSS, and JavaScript, it provides an intuitive interface for users to search, borrow, and return books,
+                while administrators can manage inventory and track transactions.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Certificates Section -->
+<section id="certificates">
+    <h2>Certificates</h2>
+    <div class="cert-grid">
+        <div class="cert-box">
+            <h3><i class="fas fa-certificate"></i> Oracle Cloud Infrastructure</h3>
+            <p class="issuer">Oracle Certificate</p>
+            <p>Completed: January 2025</p>
+        </div>
+
+        <div class="cert-box">
+            <h3><i class="fas fa-certificate"></i> Operating System basics</h3>
+            <p class="issuer">Cisco Neteorking Academic</p>
+            <p>Completed: March 2025</p>
+        </div>
+        <div class="cert-box">
+            <h3><i class="fas fa-certificate"></i> Data Structure and Algorithm</h3>
+            <p class="issuer">Infosys Springboard</p>
+            <p>Completed: June 2024</p>
+        </div>
+        <div class="cert-box">
+            <h3><i class="fas fa-certificate"></i> MongoDB Fundamentals</h3>
+            <p class="issuer">MongoDB</p>
+            <p>Completed: June 2024</p>
+        </div>
+        <div class="cert-box">
+            <h3><i class="fas fa-certificate"></i> UI Automation with Modern Design</h3>
+            <p class="issuer">UIPath Studio</p>
+            <p>Completed: April 2024</p>
+        </div>
+        <div class="cert-box">
+            <h3><i class="fas fa-certificate"></i> Computer and Human Interface</h3>
+            <p class="issuer">Swayam NPTEL</p>
+            <p>Completed: September 2024</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 Kishorkumar Karthick | Student Portfolio</p>
+</footer>
+
+</body>
